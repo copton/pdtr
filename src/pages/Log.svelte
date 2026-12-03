@@ -16,6 +16,18 @@
   });
 
   const timeValue = $derived(picked ?? toInputValue(now));
+  // Day and time are edited separately; `picked` keeps the combined "YYYY-MM-DDTHH:mm".
+  const dayPart = $derived(timeValue.slice(0, 10));
+  const clockPart = $derived(timeValue.slice(11, 16));
+  const nowValue = $derived(toInputValue(now));
+
+  function setDay(day: string) {
+    picked = `${day}T${clockPart}`;
+  }
+
+  function setClock(clock: string) {
+    picked = `${dayPart}T${clock}`;
+  }
 
   function shift(minutes: number) {
     const d = fromInputValue(timeValue) ?? new Date();
@@ -76,10 +88,13 @@
 </script>
 
 <section class="card time">
-  <label for="when">Time</label>
-  <div class="row">
-    <input id="when" type="datetime-local" value={timeValue} max={toInputValue(now)}
-      oninput={(e) => (picked = e.currentTarget.value || null)} />
+  <h2>Time</h2>
+  <div class="row when">
+    <input class="day" type="date" aria-label="Day" value={dayPart} max={nowValue.slice(0, 10)}
+      oninput={(e) => setDay(e.currentTarget.value)} />
+    <input class="clock" type="time" aria-label="Time" value={clockPart}
+      max={dayPart === nowValue.slice(0, 10) ? nowValue.slice(11, 16) : undefined}
+      oninput={(e) => setClock(e.currentTarget.value)} />
   </div>
   <div class="row quick">
     <button type="button" class="secondary" onclick={() => shift(-15)}>−15 min</button>

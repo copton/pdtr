@@ -54,7 +54,6 @@ a { color: var(--primary); }
   margin-bottom: 12px;
 }
 
-.card > label { display: block; font-weight: 600; margin-bottom: 8px; }
 
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .row + .row { margin-top: 10px; }
@@ -63,6 +62,9 @@ a { color: var(--primary); }
 .symptom .name { flex: 0 0 4.5rem; font-weight: 600; }
 .symptom select { flex: 0 0 4.5rem; }
 .symptom button { flex: 1 1 auto; }
+
+.when .day { flex: 3 1 0; }
+.when .clock { flex: 2 1 0; font-weight: 600; }
 
 .quick button { flex: 1 1 0; }
 
