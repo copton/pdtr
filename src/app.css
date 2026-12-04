@@ -59,7 +59,7 @@ a { color: var(--primary); }
 .row + .row { margin-top: 10px; }
 .row > select, .row > input { flex: 1 1 8rem; }
 
-.symptom .name { flex: 0 0 4.5rem; font-weight: 600; }
+.symptom .name { flex: 0 0 5.5rem; font-weight: 600; }
 .symptom select { flex: 0 0 4.5rem; }
 .symptom button { flex: 1 1 auto; }
 

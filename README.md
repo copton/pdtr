@@ -1,6 +1,6 @@
 # pdtr
 
-A small phone web app for logging medication intake and symptom severity (leg, hand, speech; 1–5) through the day.
+A small phone web app for logging medication intake and symptom severity (leg, hand, speech, twitching, impulse; 1–5) through the day.
 
 - Data is stored **only on the device** (IndexedDB). Nothing is sent to a server.
 - Export and import CSV from the **History** tab. On a phone, export opens the share sheet so you can "Save to Files".

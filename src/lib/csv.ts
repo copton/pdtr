@@ -1,8 +1,8 @@
-import type { Entry, EntryType } from './types';
+import { SYMPTOMS, type Entry, type EntryType } from './types';
 import { toLocalIso } from './time';
 
 const HEADER = ['timestamp', 'type', 'value'];
-const TYPES: EntryType[] = ['medication', 'leg', 'hand', 'speech'];
+const TYPES: EntryType[] = ['medication', ...SYMPTOMS];
 
 function escape(v: string): string {
   return /[",\r\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
